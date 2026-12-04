@@ -6,20 +6,22 @@ Supplement to *CHPRNet: A Coarse-Conditioned Harmonic Prior Refinement Network f
 
 We evaluated CHPRNet Full and a separately trained model with PPGM disabled on the same 1,600 frozen mixtures. The clean utterances came from the VCTK validation split. The four DEMAND conditions were DWASHING, NFIELD, OOFFICE, and TBUS. Each input SNR includes 400 mixtures. The ablation retains coarse conditioning and the complex residual path. The Full checkpoint uses LowRank-Q ranks (0, 0, 32). This additional experiment uses the validation split, while the controlled low-SNR set described in the manuscript uses the test split.
 
-The table reports paired differences, computed as Full minus w/o PPGM. Lower harmonic contrast error (HCE) is better.
+The table reports absolute scores for both models on the same mixtures. Higher PESQ, STOI, and SI-SDR are better. Lower harmonic contrast error (HCE) is better.
 
-| Input SNR | PESQ | STOI | SI-SDR (dB) | HCE |
-| --- | ---: | ---: | ---: | ---: |
-| -9 dB | +0.0340 | +0.0106 | +0.0211 | -0.3192 |
-| -6 dB | +0.0235 | +0.0089 | -0.1103 | -0.2485 |
-| -3 dB | +0.0347 | +0.0078 | -0.2129 | -0.2024 |
-| 0 dB | +0.0401 | +0.0075 | -0.2770 | -0.1660 |
-| All four levels | +0.0331 | +0.0087 | -0.1448 | -0.2340 |
+| Input SNR | Model | PESQ ↑ | STOI ↑ | SI-SDR (dB) ↑ | HCE ↓ |
+| --- | --- | ---: | ---: | ---: | ---: |
+| -9 dB | CHPRNet Full | 2.1710 | 0.8083 | 13.5835 | 2.1116 |
+| -9 dB | w/o PPGM | 2.1370 | 0.7978 | 13.5624 | 2.4308 |
+| -6 dB | CHPRNet Full | 2.4212 | 0.8305 | 15.1189 | 1.8495 |
+| -6 dB | w/o PPGM | 2.3977 | 0.8217 | 15.2292 | 2.0981 |
+| -3 dB | CHPRNet Full | 2.6773 | 0.8487 | 16.4364 | 1.6205 |
+| -3 dB | w/o PPGM | 2.6427 | 0.8409 | 16.6493 | 1.8228 |
+| 0 dB | CHPRNet Full | 2.9150 | 0.8648 | 17.4858 | 1.4172 |
+| 0 dB | w/o PPGM | 2.8750 | 0.8573 | 17.7627 | 1.5833 |
+| All four levels | CHPRNet Full | 2.5462 | 0.8381 | 15.6561 | 1.7497 |
+| All four levels | w/o PPGM | 2.5131 | 0.8294 | 15.8009 | 1.9837 |
 
-PPGM lowered mean HCE from 1.984 to 1.750 (11.8%). The 95% paired bootstrap interval for the mean HCE difference was [-0.272, -0.199]. For SI-SDR, the corresponding interval was [-0.309, 0.003] dB. We resampled clean utterance IDs 10,000 times, keeping mixtures derived from the same ID together.
-
-- [Absolute scores by SNR](low_snr_ppgm_ablation.csv)
-- [Paired differences and 95% confidence intervals](low_snr_paired_deltas.csv)
+[Download absolute scores as CSV](low_snr_ppgm_ablation.csv)
 
 ## Qualitative PPGM visualization
 
