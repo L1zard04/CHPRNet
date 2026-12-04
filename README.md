@@ -4,7 +4,7 @@ Supplement to *CHPRNet: A Coarse-Conditioned Harmonic Prior Refinement Network f
 
 ## Low-SNR PPGM ablation
 
-We evaluated CHPRNet Full and a separately trained model with PPGM disabled on the same 1,600 frozen mixtures. The clean utterances came from the VCTK validation split. The four DEMAND conditions were DWASHING, NFIELD, OOFFICE, and TBUS. Each input SNR includes 400 mixtures. The ablation retains coarse conditioning and the complex residual path. The Full checkpoint uses LowRank-Q ranks (0, 0, 32). This additional experiment uses the validation split, while the controlled low-SNR set described in the manuscript uses the test split.
+We evaluated CHPRNet Full and a separately trained model with PPGM disabled on the same 1,600 frozen mixtures. The clean utterances came from the VCTK validation split. The four DEMAND conditions were DWASHING, NFIELD, OOFFICE, and TBUS. Each input SNR includes 400 mixtures. The ablation retains coarse conditioning and the complex residual path. The Full checkpoint uses LowRank-Q ranks (0, 36, 32). This additional experiment uses the validation split, while the controlled low-SNR set described in the manuscript uses the test split.
 
 The table reports absolute scores for both models on the same mixtures. Higher PESQ, STOI, and SI-SDR are better. Lower harmonic contrast error (HCE) is better.
 
